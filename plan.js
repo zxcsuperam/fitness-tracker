@@ -9,6 +9,8 @@ window.PLAN = {
 "targets": { "kcal": 1800, "minKcal": 1650, "proteinMin": 135, "proteinMax": 150, "steps": 8000, "waterMinL": 2.5, "waterMaxL": 3, "sleepH": 7 },
 "holidays": ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"],
 "wheyPerWeek": 3,
+"glassMl": 250,
+"bottleMl": 500,
 "weeklyBudgetPhp": 1500,
 "smallestIncreaseKg": 2.5,
 "chestPressName": "Machine chest press, narrow grip",
@@ -510,24 +512,28 @@ window.PLAN = {
   {
    "meal": "Breakfast",
    "items": "3 eggs, 150 g rice, 1 banana",
+   "easy": "3 eggs, 1 cup rice, 1 banana",
    "kcal": 510,
    "proteinG": 23
   },
   {
    "meal": "Lunch",
    "items": "150 g chicken breast, 200 g rice, vegetables",
+   "easy": "1½ palms chicken, 1¼ cups rice, 1 cup vegetables",
    "kcal": 590,
    "proteinG": 55
   },
   {
    "meal": "Snack",
    "items": "1 scoop whey in water",
+   "easy": "1 scoop whey in water",
    "kcal": 120,
    "proteinG": 24
   },
   {
    "meal": "Dinner",
    "items": "120 g chicken breast, 200 g rice, vegetables",
+   "easy": "1 palm chicken, 1¼ cups rice, 1 cup vegetables",
    "kcal": 545,
    "proteinG": 46
   }
@@ -536,24 +542,28 @@ window.PLAN = {
   {
    "meal": "Breakfast",
    "items": "3 eggs, 150 g rice",
+   "easy": "3 eggs, 1 cup rice",
    "kcal": 405,
    "proteinG": 22
   },
   {
    "meal": "Lunch",
    "items": "150 g tilapia, 200 g rice, vegetables",
+   "easy": "1½ palms tilapia, 1¼ cups rice, 1 cup vegetables",
    "kcal": 535,
    "proteinG": 47
   },
   {
    "meal": "Snack",
    "items": "2 boiled eggs, 1 banana",
+   "easy": "2 boiled eggs, 1 banana",
    "kcal": 245,
    "proteinG": 13
   },
   {
    "meal": "Dinner",
    "items": "150 g chicken breast, 200 g rice, vegetables",
+   "easy": "1½ palms chicken, 1¼ cups rice, 1 cup vegetables",
    "kcal": 590,
    "proteinG": 55
   }
@@ -562,24 +572,28 @@ window.PLAN = {
   {
    "meal": "Breakfast",
    "items": "1 can sardines, 1 egg, 150 g rice",
+   "easy": "1 can sardines, 1 egg, 1 cup rice",
    "kcal": 465,
    "proteinG": 29
   },
   {
    "meal": "Lunch",
    "items": "150 g chicken breast, 200 g rice, vegetables",
+   "easy": "1½ palms chicken, 1¼ cups rice, 1 cup vegetables",
    "kcal": 590,
    "proteinG": 55
   },
   {
    "meal": "Snack",
    "items": "2 boiled eggs, 1 banana",
+   "easy": "2 boiled eggs, 1 banana",
    "kcal": 245,
    "proteinG": 13
   },
   {
    "meal": "Dinner",
    "items": "120 g chicken breast, 150 g rice, vegetables",
+   "easy": "1 palm chicken, 1 cup rice, 1 cup vegetables",
    "kcal": 480,
    "proteinG": 44
   }
@@ -592,24 +606,9 @@ window.PLAN = {
   "kcal": 70,
   "proteinG": 6
  },
- {
-  "name": "Cooked rice",
-  "unit": "100 g",
-  "kcal": 130,
-  "proteinG": 2.7
- },
- {
-  "name": "Cooked chicken breast",
-  "unit": "100 g",
-  "kcal": 165,
-  "proteinG": 31
- },
- {
-  "name": "Cooked tilapia",
-  "unit": "100 g",
-  "kcal": 128,
-  "proteinG": 26
- },
+ {"name": "Rice", "unit": "1 cup", "kcal": 208, "proteinG": 4.3},
+ {"name": "Chicken breast", "unit": "1 palm", "kcal": 165, "proteinG": 31},
+ {"name": "Tilapia", "unit": "1 palm", "kcal": 128, "proteinG": 26},
  {
   "name": "Tuna in water",
   "unit": "1 can",
@@ -628,12 +627,7 @@ window.PLAN = {
   "kcal": 105,
   "proteinG": 1.3
  },
- {
-  "name": "Vegetables, plain",
-  "unit": "100 g",
-  "kcal": 30,
-  "proteinG": 2
- },
+ {"name": "Vegetables, plain", "unit": "1 cup", "kcal": 45, "proteinG": 3},
  {
   "name": "Cooking oil",
   "unit": "1 tsp",

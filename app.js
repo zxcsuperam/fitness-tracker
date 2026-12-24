@@ -141,6 +141,12 @@ const field = (label, bind, val, extra) => `<label class="field"><span>${label}<
 const meter = (label, val, goal, text) => `<div class="meter"><div><span>${label}</span><b>${text}</b></div><progress max="${goal}" value="${Math.min(val, goal)}"></progress></div>`;
 function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => e.hidden = true, 1800); }
 
+const logMeal = (menu, i) => { const m = est(`menu:${menu}:${i}`, P.menus[menu][i]); logFood(`${m.meal}: ${m.easy || m.items}`, m.kcal, m.proteinG, {meal:m.meal, whey:/whey/i.test(m.items)}); };
+const ate = (d, meal) => foods(d).some(f => f.meal === meal);
+// One-tap meal checklist: tap to tick, tap again to undo.
+const mealChecks = menu => P.menus[menu].map((m, i) => btn('tickMeal', `<span>${ate(sel, m.meal) ? '✓' : '○'} <b>${m.meal}</b><small>${esc(m.easy || m.items)} · ${est(`menu:${menu}:${i}`, m).proteinG} g protein</small></span>`, JSON.stringify([menu, i]), 'meal ' + (ate(sel, m.meal) ? 'primary' : ''))).join('');
+const waterButtons = () => `<div class="row">${btn('water', '+ Glass', P.glassMl)}${btn('water', `+ Bottle<small> ${P.bottleMl} ml</small>`, P.bottleMl)}${btn('water', 'Undo glass', -P.glassMl)}</div>`;
+
 function foodSummary(d) {
   const t = totals(d), T = P.targets, goal = kcalTarget();
   const kc = isHoliday(d)
@@ -174,10 +180,10 @@ today() {
   } else plan = `<p class="big">Active rest</p><p>${esc(P.activeRest)}</p>`;
   return morningCards() + flagCard() +
     card('Session', plan) +
-    card(`Menu ${menu}`, `<ul class="plain">${P.menus[menu].map((m, i) => `<li><b>${m.meal}</b> ${esc(m.items)}</li>`).join('')}</ul>${btn('view', 'Log food', 'food', 'wide')}`) +
+    card(`Menu ${menu}: tap what you ate`, mealChecks(menu) + btn('view', 'Ate something else', 'food', 'wide')) +
     card('Targets', foodSummary(sel) +
       meter('Water', (day.water || 0) / 1000, T.waterMinL, `${r1((day.water || 0) / 1000)} / ${T.waterMinL}–${T.waterMaxL} L`) +
-      `<div class="row">${btn('water', '+250 ml', 250)}${btn('water', '+500 ml', 500)}${btn('water', '−250', -250)}</div>` +
+      waterButtons() +
       meter('Steps', day.steps || 0, T.steps, `${day.steps || 0} / ${T.steps}`) +
       meter('Sleep', day.sleep || 0, T.sleepH, `${day.sleep || 0} / ${T.sleepH}+ h`) +
       `<div class="grid2">${field('Steps', 'day.steps', day.steps)}${field('Sleep (h)', 'day.sleep', day.sleep)}</div>`) +
@@ -219,7 +225,7 @@ food() {
   const num2 = (key, o) => editing ? `<span class="edit">${field('kcal', `edit|${key}|kcal`, o.kcal)}${o.proteinG != null ? field('protein g', `edit|${key}|proteinG`, o.proteinG) : ''}</span>` : '';
   const meals = P.menus[menu].map((m, i) => {
     const o = est(`menu:${menu}:${i}`, m), done = foods(sel).some(f => f.meal === m.meal), isWhey = /whey/i.test(m.items);
-    return `<div class="item"><div><b>${m.meal}</b> ${esc(m.items)}<br><small>${o.kcal} kcal · ${o.proteinG} g protein</small></div>${btn('meal', done ? '✓ Add again' : 'Log', JSON.stringify([menu, i]), done ? '' : 'primary')}</div>` +
+    return `<div class="item"><div><b>${m.meal}</b> ${esc(m.easy || m.items)}<br><small>${o.kcal} kcal · ${o.proteinG} g protein</small></div>${btn('meal', done ? '✓ Add again' : 'Log', JSON.stringify([menu, i]), done ? '' : 'primary')}</div>` +
       (isWhey ? `<div class="row">${btn('quick', 'Skip whey: 1 tuna', 'Tuna in water')}${btn('eggs', 'Skip whey: 2 eggs')}</div>` : '') + num2(`menu:${menu}:${i}`, o);
   }).join('');
   const quick = P.quickFoods.map(q => { const o = est('quick:' + q.name, q);
@@ -230,7 +236,7 @@ food() {
     return editing ? `<div><b>${esc(q.name)}</b>${num2('addon:' + q.name, o)}</div>` : btn('addon', `${esc(q.name)}<small>${o.kcal} kcal</small>`, q.name, 'tile'); }).join('');
   const list = foods(sel).map((f, i) => `<div class="item"><div>${esc(f.name)}<br><small>${f.kcal} kcal · ${f.p} g</small></div><label class="price">₱<input id="price|${i}" data-bind="price|${i}" type="number" inputmode="decimal" min="0" value="${f.price ?? ''}" aria-label="Price paid"></label>${btn('delFood', '✕', i)}</div>`).join('') || '<p class="note">Nothing logged.</p>';
   return card('Left for the day', foodSummary(sel)) +
-    card(`Menu ${menu}`, `<div class="row">${['A','B','C'].map(m => btn('menu', 'Menu ' + m, m, m === menu ? 'primary' : '')).join('')}</div>${meals}<p class="${whey > P.wheyPerWeek ? 'alert' : 'note'}">Whey this week: ${whey} of ${P.wheyPerWeek} max.</p>`) +
+    card(`Menu ${menu}`, `<div class="row">${['A','B','C'].map(m => btn('menu', 'Menu ' + m, m, m === menu ? 'primary' : '')).join('')}</div>${meals}${btn('ateAll', 'I ate all of this menu', menu, 'wide')}<p class="${whey > P.wheyPerWeek ? 'alert' : 'note'}">Whey this week: ${whey} of ${P.wheyPerWeek} max.</p>`) +
     card('Logged', list + '<p class="note">Add ₱ only for drinks or eating out. It counts against the weekly budget.</p>') +
     card('Single foods', `<div class="tiles">${quick}</div>`) +
     card('Drinks', `<div class="tiles">${drinks}</div><h3>Add-ons</h3><div class="tiles">${addOns}</div>`) +
@@ -395,7 +401,9 @@ const actions = {
   stopTimer: () => { clearInterval(timerId); $('#timer').hidden = true; },
   moreTimer: () => { timerEnd = Math.max(timerEnd, Date.now()) + 30000; clearInterval(timerId); timerId = setInterval(tickTimer, 250); tickTimer(); },
   menu: a => { S.menu[sel] = a; save(); },
-  meal: a => { const [menu, i] = JSON.parse(a), m = est(`menu:${menu}:${i}`, P.menus[menu][i]); logFood(`${m.meal}: ${m.items}`, m.kcal, m.proteinG, {meal:m.meal, whey:/whey/i.test(m.items)}); },
+  meal: a => logMeal(...JSON.parse(a)),
+  tickMeal: a => { const [menu, i] = JSON.parse(a), meal = P.menus[menu][i].meal; if (ate(sel, meal)) { S.food[sel] = foods(sel).filter(f => f.meal !== meal); save(); } else logMeal(menu, i); },
+  ateAll: menu => P.menus[menu].forEach((m, i) => { if (!ate(sel, m.meal)) logMeal(menu, i); }),
   quick: a => { const q = est('quick:' + a, P.quickFoods.find(x => x.name === a)); logFood(a, q.kcal, q.proteinG, {whey:/whey/i.test(a)}); },
   eggs: () => { const q = est('quick:Egg', P.quickFoods.find(x => x.name === 'Egg')); logFood('2 boiled eggs', q.kcal * 2, q.proteinG * 2); },
   drink: a => logFood(a, est('drink:' + a, P.starbucksTall.find(x => x.name === a)).kcal, 0),
