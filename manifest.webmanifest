@@ -1,0 +1,1 @@
+{"name":"Fitness tracker","short_name":"Fitness","start_url":"./","display":"standalone","background_color":"#0f766e","theme_color":"#0f766e","icons":[{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}

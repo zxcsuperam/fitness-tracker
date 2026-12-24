@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fitness tracker</title>
+<meta name="claude:search" content="A phone-sized fitness tracker for logging workouts, food, body weight and pain. Today, Workout, Food, Progress and Plan screens with a rest timer, charts, shopping list and backup.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <button type="button" data-act="prev" aria-label="Previous day">‹</button>
+  <button type="button" data-act="now" id="date"></button>
+  <button type="button" data-act="next" aria-label="Next day">›</button>
+  <button type="button" data-act="help" class="danger" aria-label="Stop and get help">SOS</button>
+</header>
+<main id="main"></main>
+<div id="timer" hidden><span>Rest</span><b id="time"></b><button type="button" data-act="moreTimer">+30 s</button><button type="button" data-act="stopTimer">Close</button></div>
+<div id="toast" role="status" hidden></div>
+<div id="modal" hidden></div>
+<nav>
+  <button type="button" data-act="view" data-arg="today">Today</button>
+  <button type="button" data-act="view" data-arg="workout">Workout</button>
+  <button type="button" data-act="view" data-arg="food">Food</button>
+  <button type="button" data-act="view" data-arg="progress">Progress</button>
+  <button type="button" data-act="view" data-arg="plan">Plan</button>
+</nav>
+<script src="plan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
