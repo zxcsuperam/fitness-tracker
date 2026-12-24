@@ -20,7 +20,7 @@ h2{font-size:17px;margin:0 0 6px}h3{font-size:15px;margin:12px 0 4px}p{margin:6p
 ul.plain{list-style:none;padding:0;margin:0}
 .row,.seg{display:flex;gap:6px;margin:8px 0}.row>*{flex:1}.seg{margin:0}.seg button{font-size:13px}
 .grid2,.grid3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.grid3{grid-template-columns:2fr 1fr 1fr}.grid3 input{width:100%}
-form input[name=name]{width:100%}.field{display:flex;flex-direction:column;font-size:13px;gap:2px;margin-top:6px}
+form input[name=name]{width:100%}.grid2>*,.grid3>*{min-width:0}.field input{width:100%}.field{display:flex;flex-direction:column;font-size:13px;gap:2px;margin-top:6px}
 .item,.ask{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.item>div,.item>span{flex:1}.ask{flex-wrap:wrap}
 .price{display:flex;align-items:center;gap:3px}.price input{width:76px}
 .tick{display:flex;gap:10px;align-items:center;padding:8px 0;flex:1}.tick input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--acc)}
